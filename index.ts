@@ -29,6 +29,15 @@ const app = new App({
   socketMode: true,
 });
 
+async function isWatchedChannel(channelID: string) {
+  try {
+    if (ownedChannels.includes(channelID)) { return true }    else { return false };
+  } catch (error) {
+    console.log(error);
+    return false;
+  }
+}
+
 // import app_home from "./modules/app_home.json" with { type: "json" };
 app.event("app_home_opened", async ({ event, client, logger }) => {
   try {
@@ -321,6 +330,7 @@ app.event("member_joined_channel", async ({ event, /*say,*/ client, logger }) =>
 app.event("member_left_channel", async ({ event, /*say, /*client,*/ logger }) => {
   try {
     // await say(`bye..`)
+    if (await isWatchedChannel(event.channel) == false) { return; }
 
     await dmOwner(ownerID, `User <@${event.user}> has left <#${event.channel}> :<`)
 
@@ -365,6 +375,28 @@ Deno.cron("Update 365 days count", `0 0 * * *`, () => { // * * * * * would be ev
   }
 });
 // const kv = Deno.openKv();
+
+Deno.cron("Daily task breakdown", `0 0 * * *`, () => { // * * * * * would be every minute. Put that in for tests. It's also in UTC btw
+  try {
+    app.client.chat.postMessage({ //not sure about await here
+      channel: `C0AMVTVLH4Y`,
+      text: `Good morning, Henry. What do you need to get done today?`
+    });
+  } catch (error) {
+    console.log(error);
+  }
+});
+
+Deno.cron("Daily weather post", `0 0 * * *`, () => {
+  try {
+    app.client.chat.postMessage({    channel: `C0AMVTVLH4Y`,
+      text: `Here's the weather right now:`
+    })
+  }
+  catch (error) {
+    console.log(error);
+  }
+})
 
 const dailyCounterRegex = /Day\s+(\d+)\/365/i; // This regex looks for a pattern of `Day x/365`, ignoring the following. 
 // Dynamically access a day count from a channel topic using regex

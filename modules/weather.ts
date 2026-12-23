@@ -185,7 +185,7 @@ export function buildPayload(locations: localWeather[]) {
 				},
 				"body": {
 					"type": "mrkdwn",
-					"text": `_${loc.name}_\n*Temperature*: ${loc.weatherCurrent.temperature}°C\n*Precipitation*: ${loc.weatherCurrent.precipitation}mm,\n*Rain*: ${loc.weatherCurrent.rain}%,\n*Showers*: ${loc.weatherCurrent.showers},\n*Snowfall*: ${loc.weatherCurrent.snowfall},\n*Daytime?*: ${loc.weatherCurrent.isDay},\n*Weather Code*: ${loc.weatherCurrent.weatherCode},\n*Clouds*: ${loc.weatherCurrent.clouds},\n`
+					"text": `_${loc.name}_\n*Temperature*: ${loc.weatherCurrent.temperature}°C\n*Precipitation*: ${loc.weatherCurrent.precipitation}mm,\n*Rain*: ${loc.weatherCurrent.rain}%,\n*Showers*: ${loc.weatherCurrent.showers},\n*Snowfall*: ${loc.weatherCurrent.snowfall},\n*Daytime?*: ${loc.weatherCurrent.isDay},\n*Weather Code*: ${loc.weatherCurrent.weatherCode},\n*Clouds*: ${loc.weatherCurrent.clouds},\n`.slice(0,200) // guard against the payload being too long and rejected
 				}
 			})
 		)},
@@ -221,22 +221,26 @@ export async function fetchWeatherData() {
 
 			const weatherData: localWeather = {
 				name: `${latitude}°N ${longitude}°E`,
-				timezone: timezone ?? "UTC +john",
+				timezone: timezone ?? "Australia/Sydney",
 				timezoneAbbreviation: timezoneAbbreviation ?? utcOffsetSeconds.toString(),
 				elevation: elevation,
 
 				weatherCurrent: {
 					time: new Date((Number(current.time())) * 1000 ),
 					// temperature_2m: current.variables(0)!.value(),
-					temperature: current.variables(0)!.value(), // renamed from temp_2m
-					precipitation: current.variables(1)!.value(),
-					rain: current.variables(2)!.value(),
-					showers: current.variables(3)!.value(),
-					snowfall: current.variables(4)!.value(),
+					// temperature: current.variables(0)!.value(), // renamed from temp_2m
+					temperature: Math.round(current.variables(0)!.value()), // renamed from temp_2m
+					precipitation: Math.round(current.variables(1)!.value()),
+					// rain: current.variables(2)!.value(),
+					rain: Math.round(current.variables(2)!.value()),
+					showers: Math.round(current.variables(3)!.value()),
+					snowfall: Math.round(current.variables(4)!.value()),
 					isDay: Boolean(current.variables(5)!.value()),
 					// apparent_temperature: current.variables(6)!.value(),
-					weatherCode: current.variables(7)!.value(),
-					clouds: current.variables(8)!.value(),
+					// weatherCode: current.variables(7)!.value(),
+					weatherCode: Math.round(current.variables(7)!.value()),
+					// clouds: current.variables(8)!.value(),
+					clouds: Math.round(current.variables(8)!.value()),
 
 				},
 				

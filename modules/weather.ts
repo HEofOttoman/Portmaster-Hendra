@@ -153,7 +153,18 @@ export function getLocalTime(locationData: localWeather) {
 	})
 	return localTimeFormatted;
 }
-	
+
+// https://open-meteo.com/en/docs under 'Weather code descriptions as JSON'
+function weatherDescribe(weatherNumber: number): string {
+	if (weatherNumber <= 1) return "Clear";
+	if (weatherNumber <= 3) return "Cloudy";
+	if (weatherNumber <= 48) return "Foggy";
+	if (weatherNumber <= 67) return "Rain";
+	if (weatherNumber <= 77) return "Snow";
+	return weatherNumber <= 86 ? "Showers": "Thunderstorms";
+}
+
+
 // Makes block kit json payload
 export function buildPayload(locations: localWeather[]) {
 	return { // taken fromn updateTemplate.json
@@ -185,7 +196,7 @@ export function buildPayload(locations: localWeather[]) {
 				},
 				"body": {
 					"type": "mrkdwn",
-					"text": `_${loc.name}_\n*Temperature*: ${loc.weatherCurrent.temperature}°C\n*Precipitation*: ${loc.weatherCurrent.precipitation}mm,\n*Rain*: ${loc.weatherCurrent.rain}%,\n*Showers*: ${loc.weatherCurrent.showers},\n*Snowfall*: ${loc.weatherCurrent.snowfall},\n*Daytime?*: ${loc.weatherCurrent.isDay},\n*Weather Code*: ${loc.weatherCurrent.weatherCode},\n*Clouds*: ${loc.weatherCurrent.clouds},\n`.slice(0,200) // guard against the payload being too long and rejected
+					"text": `_${loc.name}_\n*Temperature*: ${loc.weatherCurrent.temperature}°C\n*Precipitation*: ${loc.weatherCurrent.precipitation}mm,\n*Rain*: ${loc.weatherCurrent.rain}%,\n*Showers*: ${loc.weatherCurrent.showers},\n*Snowfall*: ${loc.weatherCurrent.snowfall},\n*Daytime?*: ${loc.weatherCurrent.isDay},\n*Weather Code*: ${weatherDescribe(loc.weatherCurrent.weatherCode)},\n*Cloud Cover*: ${loc.weatherCurrent.clouds}%,\n`.slice(0,200) // guard against the payload being too long and rejected
 				}
 			})
 		)},

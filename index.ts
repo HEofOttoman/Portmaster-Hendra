@@ -116,13 +116,11 @@ app.event("app_home_opened", async ({ event, client, logger }) => {
 app.action(`join-t1`, async ({ ack, body, client, logger}) => {
   await ack();
   try {
-
-    // const joinResponse = await client.conversations.join({ channel: `C0AMVTVLH4Y` })
-    const memberResponse = await client.conversations.members({ channel: `C0AMVTVLH4Y` });
-    const isUserInChannel = memberResponse.members?.includes(body.user.id);
-    if (isUserInChannel) {
-      logger.warn(`User <@${body.user.id} attempted to join, but was in the channel.`);
-    }
+    // const memberResponse = await client.conversations.members({ channel: `C0AMVTVLH4Y` });
+    // const isUserInChannel = memberResponse.members?.includes(body.user.id);
+    // if (isUserInChannel) {
+    //   logger.warn(`User <@${body.user.id} attempted to join, but was in the channel.`);
+    // }
 
     await client.conversations.invite({
       users: body.user.id,
@@ -201,7 +199,7 @@ app.command("/weather-ports", async ({ /*command,*/ ack, respond }) => {
   try {
     const locationsData = await fetchWeatherData();
     const msg = buildPayload(locationsData ?? []);
-
+    
     await respond({
         text: `Weather of the ports:`,
         blocks: msg.blocks

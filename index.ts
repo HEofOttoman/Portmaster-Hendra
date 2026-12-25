@@ -385,10 +385,13 @@ Deno.cron("Daily task breakdown", `0 0 * * *`, () => { // * * * * * would be eve
   }
 });
 
-Deno.cron("Daily weather post", `0 0 * * *`, () => {
+Deno.cron("Daily weather post", `0 0 * * *`, async () => {
   try {
+    const locationsData = await fetchWeatherData();
+    const msg = await buildPayload(locationsData ?? []);
     app.client.chat.postMessage({    channel: `C0AMVTVLH4Y`,
-      text: `Here's the weather right now:`
+      text: `Here's the weather right now:`,
+      blocks: msg.blocks,
     })
   }
   catch (error) {

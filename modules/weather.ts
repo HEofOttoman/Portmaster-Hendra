@@ -156,13 +156,13 @@ export function getLocalTime(locationData: localWeather) {
 
 // https://open-meteo.com/en/docs under 'Weather code descriptions as JSON'
 function weatherDescribe(weatherNumber: number): string {
-	// return weatherDescriptions[String(weatherNumber) as keyof typeof weatherDescriptions]
-	if (weatherNumber <= 1) return "Clear";
+	return weatherDescriptions[String(weatherNumber) as keyof typeof weatherDescriptions]
+	/*if (weatherNumber <= 1) return "Clear";
 	if (weatherNumber <= 3) return "Cloudy";
 	if (weatherNumber <= 48) return "Foggy";
 	if (weatherNumber <= 67) return "Rain";
 	if (weatherNumber <= 77) return "Snow";
-	return weatherNumber <= 86 ? "Showers": "Thunderstorms";
+	return weatherNumber <= 86 ? "Showers": "Thunderstorms";*/
 }
 const weatherDescriptions = {
 	"0": "Clear sky",

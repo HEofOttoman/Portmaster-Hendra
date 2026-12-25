@@ -204,7 +204,7 @@ export function buildPayload(locations: localWeather[]) {
 			"type": "section",
 			"text": {
 				"type": "mrkdwn",
-				"text": `It is currently ${new Date().toLocaleTimeString()}. Here's how weather's looking elsewhere:`
+				"text": `It is currently ${new Date().toLocaleTimeString('en-US', { timeZone: 'Australia/Sydney' })}. Here's how weather's looking elsewhere:`
 			}
 		},
 		{	"type": "divider"	},
